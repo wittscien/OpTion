@@ -1,435 +1,1815 @@
-Notebook[
- {Cell[CellGroupData[
-    {Cell[BoxData[RowBox[{RowBox[{RowBox[{"Get", "[", 
-             RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[
-                  {RowBox[{"ParentDirectory", "[", RowBox[
-                      {"NotebookDirectory", "[", "]"}], "]"}], ",", " ", 
-                   "\"OpTion.wl\""}], "}"}], "]"}], "]"}], ";"}], " "}]], 
-      "Input", CellChangeTimes -> {3.997884888467657*^9}, 
-      ExpressionUUID -> "0aed26e8-c98d-4fff-b524-b1f6decd5acd"], 
-     Cell[CellGroupData[
-       {Cell[BoxData[StyleBox[
-           "\"OpTion: package for Operator construcTion in lattice QCD.\"", 
-           StripOnInput -> False, FontWeight -> Bold]], "Print", 
-         CellChangeTimes -> {3.997884777792305*^9}, CellLabel -> 
-          "\:6b63\:5728\:8ba1\:7b97In[7]:=", ExpressionUUID -> 
-          "2201c142-d5d7-4c99-afca-2ce24adc4a8b"], 
-        Cell[BoxData["\"Author: Haobo Yan\""], "Print", CellChangeTimes -> 
-          {3.9978847777932377*^9}, CellLabel -> 
-          "\:6b63\:5728\:8ba1\:7b97In[7]:=", ExpressionUUID -> 
-          "c8f98143-3046-41b6-be0b-aa0fcab48abc"], 
-        Cell[BoxData["\"Contact: haobo@stu.pku.edu.cn\""], "Print", 
-         CellChangeTimes -> {3.997884777794186*^9}, CellLabel -> 
-          "\:6b63\:5728\:8ba1\:7b97In[7]:=", ExpressionUUID -> 
-          "b883cd90-98b9-463a-b2da-87f36d1914b1"]}, Open]]}, Open]], 
-  Cell[BoxData[RowBox[
-     {RowBox[{"(*", " ", RowBox[{RowBox[{"Display", " ", 
-            RowBox[{"only", ":", " ", RowBox[{"rows", " ", "are", " ", 
-                "irreps"}]}]}], ",", " ", RowBox[{"columns", " ", "are", " ", 
-            RowBox[{"J", "^", "P"}]}], ",", " ", 
-          RowBox[{"and", " ", "entries", " ", "are", " ", "multiplicities", 
-            " ", RowBox[{RowBox[{"(", RowBox[{"0", " ", "means", " ", 
-                  "absent"}], ")"}], "."}]}]}], " ", "*)"}], 
-      "\[IndentingNewLine]", RowBox[
-       {RowBox[{RowBox[{RowBox[{"showSubduction", "[", RowBox[{"ptot_", ",", 
-                " ", "Jmax_"}], "]"}], " ", ":=", " ", 
-            RowBox[{"Module", "[", RowBox[{RowBox[{"{", RowBox[
-                   {RowBox[{"table", " ", "=", " ", RowBox[
-                       {"SubductionTable", "[", RowBox[{"ptot", ",", " ", 
-                          "Jmax"}], "]"}]}], ",", " ", "jp", ",", " ", 
-                    "labels", ",", " ", "rows"}], "}"}], ",", " ", 
-                RowBox[{RowBox[{"jp", " ", "=", " ", RowBox[{"Tuples", "[", 
-                      RowBox[{"{", RowBox[{RowBox[{"Range", "[", RowBox[
-                          {"0", ",", " ", "Jmax"}], "]"}], ",", " ", RowBox[
-                          {"{", RowBox[{"\"+\"", ",", " ", "\"-\""}], 
-                          "}"}]}], "}"}], "]"}]}], ";", " ", RowBox[
-                   {"labels", " ", "=", " ", RowBox[{"AssociationMap", "[", 
-                      RowBox[{RowBox[{RowBox[{"With", "[", RowBox[{RowBox[
-                          {"{", RowBox[{RowBox[{"a", " ", "=", " ", RowBox[
-                          {"StringTake", "[", RowBox[{"#1", ",", " ", "1"}], 
-                          "]"}]}], ",", " ", RowBox[{"i", " ", "=", " ", 
-                          RowBox[{"StringJoin", "[", RowBox[{"StringCases", 
-                          "[", RowBox[{"#1", ",", " ", "DigitCharacter"}], 
-                          "]"}], "]"}]}], ",", " ", RowBox[{"p", " ", "=", 
-                          " ", RowBox[{"StringJoin", "[", RowBox[
-                          {"StringCases", "[", RowBox[{"#1", ",", " ", RowBox[
-                          {"\"+\"", " ", "|", " ", "\"-\""}]}], "]"}], 
-                          "]"}]}]}], "}"}], ",", " ", RowBox[{"If", "[", 
-                          RowBox[{RowBox[{"p", " ", "===", " ", "\"\""}], 
-                          ",", " ", RowBox[{"If", "[", RowBox[{RowBox[{"i", 
-                          " ", "===", " ", "\"\""}], ",", " ", "a", ",", " ", 
-                          RowBox[{"Subscript", "[", RowBox[{"a", ",", " ", 
-                          "i"}], "]"}]}], "]"}], ",", " ", RowBox[{"If", "[", 
-                          RowBox[{RowBox[{"i", " ", "===", " ", "\"\""}], 
-                          ",", " ", RowBox[{"Superscript", "[", RowBox[{"a", 
-                          ",", " ", "p"}], "]"}], ",", " ", RowBox[
-                          {"Subsuperscript", "[", RowBox[{"a", ",", " ", "i", 
-                          ",", " ", "p"}], "]"}]}], "]"}]}], "]"}]}], "]"}], 
-                          " ", "&"}], " ", ",", " ", RowBox[{"Keys", "[", 
-                          "table", "]"}]}], "]"}]}], ";", " ", RowBox[
-                   {"rows", " ", "=", " ", RowBox[{"Table", "[", RowBox[
-                       {RowBox[{"Prepend", "[", RowBox[{RowBox[{"Table", "[", 
-                          RowBox[{RowBox[{"Total", "[", RowBox[{"Cases", "[", 
-                          RowBox[{RowBox[{"table", "[", "rep", "]"}], ",", 
-                          " ", RowBox[{RowBox[{"{", RowBox[{RowBox[
-                          {"channel", "[", RowBox[{"[", "1", "]"}], "]"}], 
-                          ",", " ", RowBox[{"channel", "[", RowBox[{"[", "2", 
-                          "]"}], "]"}], ",", " ", "n_"}], "}"}], " ", ":>", 
-                          " ", "n"}]}], "]"}], "]"}], ",", " ", RowBox[{"{", 
-                          RowBox[{"channel", ",", " ", "jp"}], "}"}]}], 
-                          "]"}], ",", " ", RowBox[{"labels", "[", "rep", 
-                          "]"}]}], "]"}], ",", " ", RowBox[{"{", RowBox[
-                          {"rep", ",", " ", RowBox[{"Keys", "[", "table", 
-                          "]"}]}], "}"}]}], "]"}]}], ";", " ", RowBox[
-                   {"Grid", "[", RowBox[{RowBox[{"Prepend", "[", RowBox[
-                         {"rows", ",", " ", RowBox[{RowBox[{"(", RowBox[
-                          {RowBox[{"Style", "[", RowBox[{"#1", ",", " ", 
-                          "Bold"}], "]"}], " ", "&"}], " ", ")"}], " ", "/@", 
-                          " ", RowBox[{"Prepend", "[", RowBox[{RowBox[
-                          {"Superscript", " ", "@@@", " ", "jp"}], ",", " ", 
-                          RowBox[{"Row", "[", RowBox[{"{", RowBox[
-                          {"\"Irrep / \"", ",", " ", RowBox[{"Superscript", 
-                          "[", RowBox[{"\"J\"", ",", " ", "\"P\""}], "]"}]}], 
-                          "}"}], "]"}]}], "]"}]}]}], "]"}], ",", " ", 
-                      RowBox[{"Frame", " ", "->", " ", "All"}], ",", " ", 
-                      RowBox[{"Alignment", " ", "->", " ", "Center"}], ",", 
-                      " ", RowBox[{"Spacings", " ", "->", " ", RowBox[
-                         {"{", RowBox[{"1.2", ",", " ", "0.7"}], "}"}]}], 
-                      ",", " ", RowBox[{"Background", " ", "->", " ", 
-                        RowBox[{"{", RowBox[{"None", ",", " ", RowBox[{"{", 
-                          RowBox[{RowBox[{"GrayLevel", "[", "0.93", "]"}], 
-                          ",", " ", RowBox[{"{", RowBox[{"White", ",", " ", 
-                          RowBox[{"GrayLevel", "[", "0.98", "]"}]}], "}"}]}], 
-                          "}"}]}], "}"}]}], ",", " ", RowBox[{"BaseStyle", 
-                        " ", "->", " ", RowBox[{"{", RowBox[{RowBox[
-                          {"FontFamily", " ", "->", " ", "\"Times\""}], ",", 
-                          " ", RowBox[{"FontSize", " ", "->", " ", "14"}]}], 
-                          "}"}]}]}], "]"}]}]}], "]"}]}], ";"}], " "}]}]], 
-   "Input", CellLabel -> "In[8]:=", ExpressionUUID -> 
-    "0c0c24bb-5596-4055-ac82-752f0edf826f"], 
-  Cell[CellGroupData[
-    {Cell[BoxData[RowBox[{RowBox[{"(*", " ", RowBox[
-            {RowBox[{RowBox[{"Center", "-", "of", "-", RowBox[{"mass", " ", 
-                   RowBox[{"frame", ":", " ", "p"}]}]}], " ", "=", " ", 
-               RowBox[{"(", RowBox[{"0", ",", "0", ",", "0"}], ")"}]}], ",", 
-             " ", RowBox[{"J", " ", "<=", " ", "4."}]}], " ", "*)"}], 
-         "\[IndentingNewLine]", RowBox[{"showSubduction", "[", 
-           RowBox[{RowBox[{"{", RowBox[{"0", ",", " ", "0", ",", " ", "0"}], 
-               "}"}], ",", " ", "4"}], "]"}]}]], "Input", 
-      CellLabel -> "In[9]:=", ExpressionUUID -> 
-       "50fa18fc-1ea0-43f2-a9bc-80ddbd724ff7"], 
-     Cell[BoxData[TagBox[GridBox[{{StyleBox[TemplateBox[{"\"Irrep / \"", 
-              TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
-                SuperscriptBox]}, "RowDefault"], StripOnInput -> False, 
-            FontWeight -> Bold], StyleBox[TemplateBox[{"0", "\"+\""}, 
-             "Superscript"], StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"0", "\"-\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"1", "\"+\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"1", "\"-\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"2", "\"+\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"2", "\"-\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"3", "\"+\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"3", "\"-\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"4", "\"+\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"4", "\"-\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold]}, 
-          {TemplateBox[{"\"A\"", "\"1\"", "\"+\""}, "Subsuperscript"], "1", 
-           "0", "0", "0", "0", "0", "0", "0", "1", "0"}, 
-          {TemplateBox[{"\"A\"", "\"1\"", "\"-\""}, "Subsuperscript"], "0", 
-           "1", "0", "0", "0", "0", "0", "0", "0", "1"}, 
-          {TemplateBox[{"\"A\"", "\"2\"", "\"+\""}, "Subsuperscript"], "0", 
-           "0", "0", "0", "0", "0", "1", "0", "0", "0"}, 
-          {TemplateBox[{"\"A\"", "\"2\"", "\"-\""}, "Subsuperscript"], "0", 
-           "0", "0", "0", "0", "0", "0", "1", "0", "0"}, 
-          {TemplateBox[{"\"E\"", "\"+\""}, "Superscript"], "0", "0", "0", 
-           "0", "1", "0", "0", "0", "1", "0"}, 
-          {TemplateBox[{"\"E\"", "\"-\""}, "Superscript"], "0", "0", "0", 
-           "0", "0", "1", "0", "0", "0", "1"}, 
-          {TemplateBox[{"\"T\"", "\"1\"", "\"+\""}, "Subsuperscript"], "0", 
-           "0", "1", "0", "0", "0", "1", "0", "1", "0"}, 
-          {TemplateBox[{"\"T\"", "\"1\"", "\"-\""}, "Subsuperscript"], "0", 
-           "0", "0", "1", "0", "0", "0", "1", "0", "1"}, 
-          {TemplateBox[{"\"T\"", "\"2\"", "\"+\""}, "Subsuperscript"], "0", 
-           "0", "0", "0", "1", "0", "1", "0", "1", "0"}, 
-          {TemplateBox[{"\"T\"", "\"2\"", "\"-\""}, "Subsuperscript"], "0", 
-           "0", "0", "0", "0", "1", "0", "1", "0", "1"}}, 
-         AutoDelete -> False, BaseStyle -> {FontFamily -> "Times", 
-           FontSize -> 14}, GridBoxAlignment -> {"Columns" -> {{Center}}}, 
-         GridBoxBackground -> {"Columns" -> {{None}}, 
-           "Rows" -> {GrayLevel[0.93], {GrayLevel[1], GrayLevel[0.98]}}}, 
-         GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
-         GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
-           "Rows" -> {{Automatic}}}, GridBoxSpacings -> 
-          {"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}], "Grid"]], "Output", 
-      CellChangeTimes -> {3.997884788375145*^9}, CellLabel -> "Out[9]=", 
-      ExpressionUUID -> "2301a99a-dd41-4117-882b-95db6b8ac430"]}, Open]], 
-  Cell[CellGroupData[
-    {Cell[BoxData[RowBox[{RowBox[{"(*", " ", RowBox[
-            {RowBox[{RowBox[{"Moving", " ", RowBox[{"frame", ":", " ", 
-                   "p"}]}], " ", "=", " ", RowBox[{"(", RowBox[{"0", ",", 
-                   "0", ",", "1"}], ")"}]}], ",", " ", 
-             RowBox[{"J", " ", "<=", " ", "3."}]}], " ", "*)"}], 
-         "\[IndentingNewLine]", RowBox[{"showSubduction", "[", 
-           RowBox[{RowBox[{"{", RowBox[{"0", ",", " ", "0", ",", " ", "1"}], 
-               "}"}], ",", " ", "3"}], "]"}]}]], "Input", 
-      CellLabel -> "In[10]:=", ExpressionUUID -> 
-       "eb31a09f-49f5-41eb-b413-938c1d8acca6"], 
-     Cell[BoxData[TagBox[GridBox[{{StyleBox[TemplateBox[{"\"Irrep / \"", 
-              TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
-                SuperscriptBox]}, "RowDefault"], StripOnInput -> False, 
-            FontWeight -> Bold], StyleBox[TemplateBox[{"0", "\"+\""}, 
-             "Superscript"], StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"0", "\"-\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"1", "\"+\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"1", "\"-\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"2", "\"+\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"2", "\"-\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"3", "\"+\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold], 
-           StyleBox[TemplateBox[{"3", "\"-\""}, "Superscript"], 
-            StripOnInput -> False, FontWeight -> Bold]}, 
-          {SubscriptBox["\"A\"", "\"1\""], "1", "0", "0", "1", "1", "0", "0", 
-           "1"}, {SubscriptBox["\"A\"", "\"2\""], "0", "1", "1", "0", "0", 
-           "1", "1", "0"}, {SubscriptBox["\"B\"", "\"1\""], "0", "0", "0", 
-           "0", "1", "1", "1", "1"}, {SubscriptBox["\"B\"", "\"2\""], "0", 
-           "0", "0", "0", "1", "1", "1", "1"}, {SubscriptBox["\"E\"", 
-            "\"2\""], "0", "0", "1", "1", "1", "1", "2", "2"}}, 
-         AutoDelete -> False, BaseStyle -> {FontFamily -> "Times", 
-           FontSize -> 14}, GridBoxAlignment -> {"Columns" -> {{Center}}}, 
-         GridBoxBackground -> {"Columns" -> {{None}}, 
-           "Rows" -> {GrayLevel[0.93], {GrayLevel[1], GrayLevel[0.98]}}}, 
-         GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
-         GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
-           "Rows" -> {{Automatic}}}, GridBoxSpacings -> 
-          {"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}], "Grid"]], "Output", 
-      CellChangeTimes -> {3.997884796700528*^9}, CellLabel -> "Out[10]=", 
-      ExpressionUUID -> "beab75e6-31c0-496a-973c-d8213aa79a35"]}, Open]], 
-  Cell[CellGroupData[
-    {Cell[BoxData[RowBox[{RowBox[{"(*", " ", 
-           "Moving frame: C2v; (0,n,n); J <= 3.", " ", 
-           "*)"}], "\[IndentingNewLine]", RowBox[{"showSubduction", "[", 
-           RowBox[{RowBox[{"{", RowBox[{"0", ",", "1", ",", "1"}], "}"}], 
-             ",", "3"}], "]"}]}]], "Input"], 
-     Cell[BoxData[TagBox[GridBox[{{StyleBox[TemplateBox[{"\"Irrep / \"", 
-              TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
-                SuperscriptBox]}, "RowDefault"], Bold, StripOnInput -> 
-             False], StyleBox[TemplateBox[{"0", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"0", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"1", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"1", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"2", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"2", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"3", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"3", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False]}, 
-          {SubscriptBox["\"A\"", "\"1\""], "1", "0", "0", "1", "2", "1", "1", 
-           "2"}, {SubscriptBox["\"A\"", "\"2\""], "0", "1", "1", "0", "1", 
-           "2", "2", "1"}, {SubscriptBox["\"B\"", "\"1\""], "0", "0", "1", 
-           "1", "1", "1", "2", "2"}, {SubscriptBox["\"B\"", "\"2\""], "0", 
-           "0", "1", "1", "1", "1", "2", "2"}}, GridBoxAlignment -> 
-          {"Columns" -> {{Center}}}, AutoDelete -> False, 
-         GridBoxBackground -> {"Columns" -> {{None}}, 
-           "Rows" -> {GrayLevel[0.93], {GrayLevel[1], GrayLevel[0.98]}}}, 
-         GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
-         GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
-           "Rows" -> {{Automatic}}}, GridBoxSpacings -> 
-          {"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}, BaseStyle -> 
-          {FontFamily -> "Times", FontSize -> 14}], "Grid"]], "Output"]}, 
-    Open]], Cell[CellGroupData[
-    {Cell[BoxData[RowBox[{RowBox[{"(*", " ", 
-           "Moving frame: C3v; (n,n,n); J <= 3.", " ", 
-           "*)"}], "\[IndentingNewLine]", RowBox[{"showSubduction", "[", 
-           RowBox[{RowBox[{"{", RowBox[{"1", ",", "1", ",", "1"}], "}"}], 
-             ",", "3"}], "]"}]}]], "Input"], 
-     Cell[BoxData[TagBox[GridBox[{{StyleBox[TemplateBox[{"\"Irrep / \"", 
-              TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
-                SuperscriptBox]}, "RowDefault"], Bold, StripOnInput -> 
-             False], StyleBox[TemplateBox[{"0", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"0", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"1", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"1", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"2", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"2", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"3", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"3", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False]}, 
-          {SubscriptBox["\"A\"", "\"1\""], "1", "0", "0", "1", "1", "0", "1", 
-           "2"}, {SubscriptBox["\"A\"", "\"2\""], "0", "1", "1", "0", "0", 
-           "1", "2", "1"}, {SubscriptBox["\"E\"", "\"2\""], "0", "0", "1", 
-           "1", "2", "2", "2", "2"}}, GridBoxAlignment -> 
-          {"Columns" -> {{Center}}}, AutoDelete -> False, 
-         GridBoxBackground -> {"Columns" -> {{None}}, 
-           "Rows" -> {GrayLevel[0.93], {GrayLevel[1], GrayLevel[0.98]}}}, 
-         GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
-         GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
-           "Rows" -> {{Automatic}}}, GridBoxSpacings -> 
-          {"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}, BaseStyle -> 
-          {FontFamily -> "Times", FontSize -> 14}], "Grid"]], "Output"]}, 
-    Open]], Cell[CellGroupData[
-    {Cell[BoxData[RowBox[{RowBox[{"(*", " ", 
-           "Moving frame: C2nm0; (n,m,0), n != m; J <= \
-3.", " ", "*)"}], "\[IndentingNewLine]", RowBox[{"showSubduction", "[", 
-           RowBox[{RowBox[{"{", RowBox[{"1", ",", "2", ",", "0"}], "}"}], 
-             ",", "3"}], "]"}]}]], "Input"], 
-     Cell[BoxData[TagBox[GridBox[{{StyleBox[TemplateBox[{"\"Irrep / \"", 
-              TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
-                SuperscriptBox]}, "RowDefault"], Bold, StripOnInput -> 
-             False], StyleBox[TemplateBox[{"0", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"0", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"1", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"1", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"2", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"2", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"3", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"3", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False]}, 
-          {"\"A\"", "1", "0", "1", "2", "3", "2", "3", "4"}, 
-          {"\"B\"", "0", "1", "2", "1", "2", "3", "4", "3"}}, 
-         GridBoxAlignment -> {"Columns" -> {{Center}}}, AutoDelete -> False, 
-         GridBoxBackground -> {"Columns" -> {{None}}, 
-           "Rows" -> {GrayLevel[0.93], {GrayLevel[1], GrayLevel[0.98]}}}, 
-         GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
-         GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
-           "Rows" -> {{Automatic}}}, GridBoxSpacings -> 
-          {"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}, BaseStyle -> 
-          {FontFamily -> "Times", FontSize -> 14}], "Grid"]], "Output"]}, 
-    Open]], Cell[CellGroupData[
-    {Cell[BoxData[RowBox[{RowBox[{"(*", " ", 
-           "Moving frame: C2nnm; (n,n,m), n != m; J <= \
-3.", " ", "*)"}], "\[IndentingNewLine]", RowBox[{"showSubduction", "[", 
-           RowBox[{RowBox[{"{", RowBox[{"1", ",", "1", ",", "2"}], "}"}], 
-             ",", "3"}], "]"}]}]], "Input"], 
-     Cell[BoxData[TagBox[GridBox[{{StyleBox[TemplateBox[{"\"Irrep / \"", 
-              TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
-                SuperscriptBox]}, "RowDefault"], Bold, StripOnInput -> 
-             False], StyleBox[TemplateBox[{"0", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"0", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"1", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"1", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"2", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"2", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"3", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"3", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False]}, 
-          {"\"A\"", "1", "0", "1", "2", "3", "2", "3", "4"}, 
-          {"\"B\"", "0", "1", "2", "1", "2", "3", "4", "3"}}, 
-         GridBoxAlignment -> {"Columns" -> {{Center}}}, AutoDelete -> False, 
-         GridBoxBackground -> {"Columns" -> {{None}}, 
-           "Rows" -> {GrayLevel[0.93], {GrayLevel[1], GrayLevel[0.98]}}}, 
-         GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
-         GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
-           "Rows" -> {{Automatic}}}, GridBoxSpacings -> 
-          {"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}, BaseStyle -> 
-          {FontFamily -> "Times", FontSize -> 14}], "Grid"]], "Output"]}, 
-    Open]], Cell[CellGroupData[
-    {Cell[BoxData[RowBox[{RowBox[{"(*", " ", "Moving frame: C1; (n,m,k), all \
-components distinct; J <= 3.", " ", "*)"}], 
-         "\[IndentingNewLine]", RowBox[{"showSubduction", "[", 
-           RowBox[{RowBox[{"{", RowBox[{"1", ",", "2", ",", "3"}], "}"}], 
-             ",", "3"}], "]"}]}]], "Input"], 
-     Cell[BoxData[TagBox[GridBox[{{StyleBox[TemplateBox[{"\"Irrep / \"", 
-              TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
-                SuperscriptBox]}, "RowDefault"], Bold, StripOnInput -> 
-             False], StyleBox[TemplateBox[{"0", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"0", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"1", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"1", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"2", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"2", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"3", "\"+\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False], 
-           StyleBox[TemplateBox[{"3", "\"-\""}, "Superscript", 
-             SyntaxForm -> SuperscriptBox], Bold, StripOnInput -> False]}, 
-          {"\"A\"", "1", "1", "3", "3", "5", "5", "7", "7"}}, 
-         GridBoxAlignment -> {"Columns" -> {{Center}}}, AutoDelete -> False, 
-         GridBoxBackground -> {"Columns" -> {{None}}, 
-           "Rows" -> {GrayLevel[0.93], {GrayLevel[1], GrayLevel[0.98]}}}, 
-         GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
-         GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
-           "Rows" -> {{Automatic}}}, GridBoxSpacings -> 
-          {"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}, BaseStyle -> 
-          {FontFamily -> "Times", FontSize -> 14}], "Grid"]], "Output"]}, 
-    Open]], Cell[CellGroupData[
-    {Cell[BoxData[RowBox[{RowBox[{"(*", " ", RowBox[
-            {RowBox[{"Center", "-", "of", "-", RowBox[{"mass", " ", 
-                 RowBox[{"multiplicity", ":", " ", RowBox[{"T1", "+", " ", 
-                     RowBox[{"occurs", " ", "twice", " ", "in", " ", 
-                       RowBox[{"J", "^", "P"}]}]}]}]}]}], " ", "=", " ", 
-             RowBox[{"5", "+", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
-         RowBox[{"SubductionMultiplicity", "[", 
-           RowBox[{RowBox[{"{", RowBox[{"0", ",", " ", "0", ",", " ", "0"}], 
-               "}"}], ",", " ", "\"T1+\"", ",", " ", "5", ",", " ", 
-             "\"+\""}], "]"}]}]], "Input", CellChangeTimes -> 
-       {{3.9978849130290537*^9, 3.9978849199461193*^9}}, 
-      ExpressionUUID -> "026c1a32-ce5e-404e-8e2e-f36906d61bb4"], 
-     Cell[BoxData["2"], "Output", CellChangeTimes -> {3.997884818733508*^9}, 
-      CellLabel -> "Out[11]=", ExpressionUUID -> 
-       "0443920e-8f99-4fa8-bdfb-4d2d1f836168"]}, Open]], 
-  Cell[CellGroupData[
-    {Cell[BoxData[RowBox[{RowBox[{"(*", " ", RowBox[
-            {RowBox[{"Moving", "-", RowBox[{"frame", " ", RowBox[
-                  {"multiplicity", ":", " ", RowBox[{"E2", " ", "occurs", 
-                     " ", "twice", " ", "in", " ", RowBox[{"J", "^", 
-                       "P"}]}]}]}]}], " ", "=", " ", 
-             RowBox[{"3", "+", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
-         RowBox[{"SubductionMultiplicity", "[", 
-           RowBox[{RowBox[{"{", RowBox[{"0", ",", " ", "0", ",", " ", "1"}], 
-               "}"}], ",", " ", "\"E2\"", ",", " ", "3", ",", " ", "\"+\""}], 
-           "]"}]}]], "Input", CellChangeTimes -> 
-       {{3.9978849163193607*^9, 3.997884916677351*^9}}, 
-      ExpressionUUID -> "9c0dec83-76c9-4166-b9f8-984d816ea5fd"], 
-     Cell[BoxData["2"], "Output", CellChangeTimes -> {3.997884819960939*^9}, 
-      CellLabel -> "Out[12]=", ExpressionUUID -> 
-       "50ac940a-7900-4e9e-b172-0ad003694a40"]}, Open]]}, 
- WindowSize -> {1508, 868}, WindowMargins -> 
-  {{92, Automatic}, {Automatic, 50}}, FrontEndVersion -> 
-  "13.2 for Mac OS X ARM (64-bit) (2022\:5e7411\:670818\:65e5)", 
- StyleDefinitions -> "Default.nb", ExpressionUUID -> 
-  "ac44d936-4143-4797-8be3-6a5d934123bd"]
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     57433,       1805]
+NotebookOptionsPosition[     52579,       1711]
+NotebookOutlinePosition[     52986,       1727]
+CellTagsIndexPosition[     52943,       1724]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"Get", "[", 
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"ParentDirectory", "[", 
+        RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ",", " ", 
+       "\"\<OpTion.wl\>\""}], "}"}], "]"}], "]"}], ";"}], " "}]], "Input",
+ CellChangeTimes->{
+  3.997884888467657*^9},ExpressionUUID->"0aed26e8-c98d-4fff-b524-\
+b1f6decd5acd"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ StyleBox["\<\"OpTion: package for Operator construcTion in lattice QCD.\"\>",
+  
+  StripOnInput->False,
+  FontWeight->Bold]], "Print",
+ CellChangeTimes->{3.997884777792305*^9},
+ CellLabel->
+  "\:6b63\:5728\:8ba1\:7b97In[7]:=",ExpressionUUID->"2201c142-d5d7-4c99-afca-\
+2ce24adc4a8b"],
+
+Cell[BoxData["\<\"Author: Haobo Yan\"\>"], "Print",
+ CellChangeTimes->{3.9978847777932377`*^9},
+ CellLabel->
+  "\:6b63\:5728\:8ba1\:7b97In[7]:=",ExpressionUUID->"c8f98143-3046-41b6-be0b-\
+aa0fcab48abc"],
+
+Cell[BoxData["\<\"Contact: haobo@stu.pku.edu.cn\"\>"], "Print",
+ CellChangeTimes->{3.997884777794186*^9},
+ CellLabel->
+  "\:6b63\:5728\:8ba1\:7b97In[7]:=",ExpressionUUID->"b883cd90-98b9-463a-b2da-\
+87f36d1914b1"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Display", " ", 
+     RowBox[{"only", ":", " ", 
+      RowBox[{"rows", " ", "are", " ", "irreps"}]}]}], ",", " ", 
+    RowBox[{"columns", " ", "are", " ", 
+     RowBox[{"J", "^", "P"}]}], ",", " ", 
+    RowBox[{"and", " ", "entries", " ", "are", " ", "multiplicities", " ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"0", " ", "means", " ", "absent"}], ")"}], "."}]}]}], " ", 
+   "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"showSubduction", "[", 
+     RowBox[{"ptot_", ",", " ", "Jmax_"}], "]"}], " ", ":=", " ", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"table", " ", "=", " ", 
+         RowBox[{"SubductionTable", "[", 
+          RowBox[{"ptot", ",", " ", "Jmax"}], "]"}]}], ",", " ", "jp", ",", 
+        " ", "labels", ",", " ", "rows"}], "}"}], ",", " ", 
+      RowBox[{
+       RowBox[{"jp", " ", "=", " ", 
+        RowBox[{"Tuples", "[", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"Range", "[", 
+            RowBox[{
+             RowBox[{"Mod", "[", 
+              RowBox[{"Jmax", ",", " ", "1"}], "]"}], ",", " ", "Jmax"}], 
+            "]"}], ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"\"\<+\>\"", ",", " ", "\"\<-\>\""}], "}"}]}], "}"}], 
+         "]"}]}], ";", " ", 
+       RowBox[{"labels", " ", "=", " ", 
+        RowBox[{"AssociationMap", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"With", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"a", " ", "=", " ", 
+                RowBox[{"StringTake", "[", 
+                 RowBox[{"#1", ",", " ", "1"}], "]"}]}], ",", " ", 
+               RowBox[{"i", " ", "=", " ", 
+                RowBox[{"StringJoin", "[", 
+                 RowBox[{"StringCases", "[", 
+                  RowBox[{"#1", ",", " ", "DigitCharacter"}], "]"}], "]"}]}], 
+               ",", " ", 
+               RowBox[{"p", " ", "=", " ", 
+                RowBox[{"StringJoin", "[", 
+                 RowBox[{"StringCases", "[", 
+                  RowBox[{"#1", ",", " ", 
+                   RowBox[{"\"\<+\>\"", " ", "|", " ", "\"\<-\>\""}]}], "]"}],
+                  "]"}]}]}], "}"}], ",", " ", 
+             RowBox[{"If", "[", 
+              RowBox[{
+               RowBox[{"p", " ", "===", " ", "\"\<\>\""}], ",", " ", 
+               RowBox[{"If", "[", 
+                RowBox[{
+                 RowBox[{"i", " ", "===", " ", "\"\<\>\""}], ",", " ", "a", 
+                 ",", " ", 
+                 RowBox[{"Subscript", "[", 
+                  RowBox[{"a", ",", " ", "i"}], "]"}]}], "]"}], ",", " ", 
+               RowBox[{"If", "[", 
+                RowBox[{
+                 RowBox[{"i", " ", "===", " ", "\"\<\>\""}], ",", " ", 
+                 RowBox[{"Superscript", "[", 
+                  RowBox[{"a", ",", " ", "p"}], "]"}], ",", " ", 
+                 RowBox[{"Subsuperscript", "[", 
+                  RowBox[{"a", ",", " ", "i", ",", " ", "p"}], "]"}]}], 
+                "]"}]}], "]"}]}], "]"}], " ", "&"}], " ", ",", " ", 
+          RowBox[{"Keys", "[", "table", "]"}]}], "]"}]}], ";", " ", 
+       RowBox[{"rows", " ", "=", " ", 
+        RowBox[{"Table", "[", 
+         RowBox[{
+          RowBox[{"Prepend", "[", 
+           RowBox[{
+            RowBox[{"Table", "[", 
+             RowBox[{
+              RowBox[{"Total", "[", 
+               RowBox[{"Cases", "[", 
+                RowBox[{
+                 RowBox[{"table", "[", "rep", "]"}], ",", " ", 
+                 RowBox[{
+                  RowBox[{"{", 
+                   RowBox[{
+                    RowBox[{"channel", "[", 
+                    RowBox[{"[", "1", "]"}], "]"}], ",", " ", 
+                    RowBox[{"channel", "[", 
+                    RowBox[{"[", "2", "]"}], "]"}], ",", " ", "n_"}], "}"}], 
+                  " ", ":>", " ", "n"}]}], "]"}], "]"}], ",", " ", 
+              RowBox[{"{", 
+               RowBox[{"channel", ",", " ", "jp"}], "}"}]}], "]"}], ",", " ", 
+            
+            RowBox[{"labels", "[", "rep", "]"}]}], "]"}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{"rep", ",", " ", 
+            RowBox[{"Keys", "[", "table", "]"}]}], "}"}]}], "]"}]}], ";", " ", 
+       RowBox[{"Grid", "[", 
+        RowBox[{
+         RowBox[{"Prepend", "[", 
+          RowBox[{"rows", ",", " ", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"Style", "[", 
+               RowBox[{"#1", ",", " ", "Bold"}], "]"}], " ", "&"}], " ", 
+             ")"}], " ", "/@", " ", 
+            RowBox[{"Prepend", "[", 
+             RowBox[{
+              RowBox[{"Superscript", " ", "@@@", " ", "jp"}], ",", " ", 
+              RowBox[{"Row", "[", 
+               RowBox[{"{", 
+                RowBox[{"\"\<Irrep / \>\"", ",", " ", 
+                 RowBox[{"Superscript", "[", 
+                  RowBox[{"\"\<J\>\"", ",", " ", "\"\<P\>\""}], "]"}]}], 
+                "}"}], "]"}]}], "]"}]}]}], "]"}], ",", " ", 
+         RowBox[{"Frame", " ", "->", " ", "All"}], ",", " ", 
+         RowBox[{"Alignment", " ", "->", " ", "Center"}], ",", " ", 
+         RowBox[{"Spacings", " ", "->", " ", 
+          RowBox[{"{", 
+           RowBox[{"1.2", ",", " ", "0.7"}], "}"}]}], ",", " ", 
+         RowBox[{"Background", " ", "->", " ", 
+          RowBox[{"{", 
+           RowBox[{"None", ",", " ", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"GrayLevel", "[", "0.93", "]"}], ",", " ", 
+              RowBox[{"{", 
+               RowBox[{"White", ",", " ", 
+                RowBox[{"GrayLevel", "[", "0.98", "]"}]}], "}"}]}], "}"}]}], 
+           "}"}]}], ",", " ", 
+         RowBox[{"BaseStyle", " ", "->", " ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+            RowBox[{"FontSize", " ", "->", " ", "14"}]}], "}"}]}]}], 
+        "]"}]}]}], "]"}]}], ";"}], " "}]], "Input",
+ CellChangeTimes->{{4.00563741138349*^9, 
+  4.005637412270567*^9}},ExpressionUUID->"0c0c24bb-5596-4055-ac82-\
+752f0edf826f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Center", "-", "of", "-", 
+      RowBox[{"mass", " ", 
+       RowBox[{"frame", ":", " ", "p"}]}]}], " ", "=", " ", 
+     RowBox[{"(", 
+      RowBox[{"0", ",", "0", ",", "0"}], ")"}]}], ",", " ", 
+    RowBox[{"J", " ", "<=", " ", "4."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0", ",", " ", "0", ",", " ", "0"}], "}"}], ",", " ", "4"}], 
+   "]"}]}]], "Input",
+ CellLabel->"In[9]:=",ExpressionUUID->"50fa18fc-1ea0-43f2-a9bc-80ddbd724ff7"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"4", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"4", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {
+     TemplateBox[{"\"A\"", "\"1\"", "\"+\""},
+      "Subsuperscript"], "1", "0", "0", "0", "0", "0", "0", "0", "1", "0"},
+    {
+     TemplateBox[{"\"A\"", "\"1\"", "\"-\""},
+      "Subsuperscript"], "0", "1", "0", "0", "0", "0", "0", "0", "0", "1"},
+    {
+     TemplateBox[{"\"A\"", "\"2\"", "\"+\""},
+      "Subsuperscript"], "0", "0", "0", "0", "0", "0", "1", "0", "0", "0"},
+    {
+     TemplateBox[{"\"A\"", "\"2\"", "\"-\""},
+      "Subsuperscript"], "0", "0", "0", "0", "0", "0", "0", "1", "0", "0"},
+    {
+     TemplateBox[{"\"E\"", "\"+\""},
+      "Superscript"], "0", "0", "0", "0", "1", "0", "0", "0", "1", "0"},
+    {
+     TemplateBox[{"\"E\"", "\"-\""},
+      "Superscript"], "0", "0", "0", "0", "0", "1", "0", "0", "0", "1"},
+    {
+     TemplateBox[{"\"T\"", "\"1\"", "\"+\""},
+      "Subsuperscript"], "0", "0", "1", "0", "0", "0", "1", "0", "1", "0"},
+    {
+     TemplateBox[{"\"T\"", "\"1\"", "\"-\""},
+      "Subsuperscript"], "0", "0", "0", "1", "0", "0", "0", "1", "0", "1"},
+    {
+     TemplateBox[{"\"T\"", "\"2\"", "\"+\""},
+      "Subsuperscript"], "0", "0", "0", "0", "1", "0", "1", "0", "1", "0"},
+    {
+     TemplateBox[{"\"T\"", "\"2\"", "\"-\""},
+      "Subsuperscript"], "0", "0", "0", "0", "0", "1", "0", "1", "0", "1"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",
+ CellChangeTimes->{3.997884788375145*^9},
+ CellLabel->"Out[9]=",ExpressionUUID->"2301a99a-dd41-4117-882b-95db6b8ac430"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Moving", " ", 
+      RowBox[{"frame", ":", " ", "p"}]}], " ", "=", " ", 
+     RowBox[{"(", 
+      RowBox[{"0", ",", "0", ",", "1"}], ")"}]}], ",", " ", 
+    RowBox[{"J", " ", "<=", " ", "3."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0", ",", " ", "0", ",", " ", "1"}], "}"}], ",", " ", "3"}], 
+   "]"}]}]], "Input",
+ CellLabel->"In[10]:=",ExpressionUUID->"eb31a09f-49f5-41eb-b413-938c1d8acca6"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {
+     SubscriptBox["\<\"A\"\>", "\<\"1\"\>"], "1", "0", "0", "1", "1", "0", 
+     "0", "1"},
+    {
+     SubscriptBox["\<\"A\"\>", "\<\"2\"\>"], "0", "1", "1", "0", "0", "1", 
+     "1", "0"},
+    {
+     SubscriptBox["\<\"B\"\>", "\<\"1\"\>"], "0", "0", "0", "0", "1", "1", 
+     "1", "1"},
+    {
+     SubscriptBox["\<\"B\"\>", "\<\"2\"\>"], "0", "0", "0", "0", "1", "1", 
+     "1", "1"},
+    {
+     SubscriptBox["\<\"E\"\>", "\<\"2\"\>"], "0", "0", "1", "1", "1", "1", 
+     "2", "2"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",
+ CellChangeTimes->{3.997884796700528*^9},
+ CellLabel->"Out[10]=",ExpressionUUID->"beab75e6-31c0-496a-973c-d8213aa79a35"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Moving", " ", 
+     RowBox[{"frame", ":", " ", "C2v"}]}], ";", " ", 
+    RowBox[{"(", 
+     RowBox[{"0", ",", "n", ",", "n"}], ")"}], ";", " ", 
+    RowBox[{"J", " ", "<=", " ", "3."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0", ",", "1", ",", "1"}], "}"}], ",", "3"}], "]"}]}]], "Input",E\
+xpressionUUID->"bf72c16b-c340-4df9-ab8a-ad2a8a75e995"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {
+     SubscriptBox["\<\"A\"\>", "\<\"1\"\>"], "1", "0", "0", "1", "2", "1", 
+     "1", "2"},
+    {
+     SubscriptBox["\<\"A\"\>", "\<\"2\"\>"], "0", "1", "1", "0", "1", "2", 
+     "2", "1"},
+    {
+     SubscriptBox["\<\"B\"\>", "\<\"1\"\>"], "0", "0", "1", "1", "1", "1", 
+     "2", "2"},
+    {
+     SubscriptBox["\<\"B\"\>", "\<\"2\"\>"], "0", "0", "1", "1", "1", "1", 
+     "2", "2"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"675124a1-5ede-47a4-9c55-a01e464fbcc2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Moving", " ", 
+     RowBox[{"frame", ":", " ", "C3v"}]}], ";", " ", 
+    RowBox[{"(", 
+     RowBox[{"n", ",", "n", ",", "n"}], ")"}], ";", " ", 
+    RowBox[{"J", " ", "<=", " ", "3."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"1", ",", "1", ",", "1"}], "}"}], ",", "3"}], "]"}]}]], "Input",E\
+xpressionUUID->"fa2b3ace-74fd-47fb-81bb-e039f08efb8a"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {
+     SubscriptBox["\<\"A\"\>", "\<\"1\"\>"], "1", "0", "0", "1", "1", "0", 
+     "1", "2"},
+    {
+     SubscriptBox["\<\"A\"\>", "\<\"2\"\>"], "0", "1", "1", "0", "0", "1", 
+     "2", "1"},
+    {
+     SubscriptBox["\<\"E\"\>", "\<\"2\"\>"], "0", "0", "1", "1", "2", "2", 
+     "2", "2"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"5e8b5736-6d8c-4977-b82e-5309b3139088"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Moving", " ", 
+      RowBox[{"frame", ":", " ", "C2nm0"}]}], ";", " ", 
+     RowBox[{"(", 
+      RowBox[{"n", ",", "m", ",", "0"}], ")"}]}], ",", " ", 
+    RowBox[{
+     RowBox[{"n", " ", "!=", " ", "m"}], ";", " ", 
+     RowBox[{"J", " ", "<=", " ", "3."}]}]}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"1", ",", "2", ",", "0"}], "}"}], ",", "3"}], "]"}]}]], "Input",E\
+xpressionUUID->"3995b49b-861d-4409-8e07-eb05a6b348f0"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {"\<\"A\"\>", "1", "0", "1", "2", "3", "2", "3", "4"},
+    {"\<\"B\"\>", "0", "1", "2", "1", "2", "3", "4", "3"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"20406b7e-4ed8-4748-b010-cacc7cadfaf9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Moving", " ", 
+      RowBox[{"frame", ":", " ", "C2nnm"}]}], ";", " ", 
+     RowBox[{"(", 
+      RowBox[{"n", ",", "n", ",", "m"}], ")"}]}], ",", " ", 
+    RowBox[{
+     RowBox[{"n", " ", "!=", " ", "m"}], ";", " ", 
+     RowBox[{"J", " ", "<=", " ", "3."}]}]}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"1", ",", "1", ",", "2"}], "}"}], ",", "3"}], "]"}]}]], "Input",E\
+xpressionUUID->"68ed2a07-da56-4342-aad9-7278412e2268"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {"\<\"A\"\>", "1", "0", "1", "2", "3", "2", "3", "4"},
+    {"\<\"B\"\>", "0", "1", "2", "1", "2", "3", "4", "3"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"26c6b2ff-5cb3-4b3f-8ebb-1868d61c92b9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Moving", " ", 
+      RowBox[{"frame", ":", " ", "C1"}]}], ";", " ", 
+     RowBox[{"(", 
+      RowBox[{"n", ",", "m", ",", "k"}], ")"}]}], ",", " ", 
+    RowBox[{
+     RowBox[{"all", " ", "components", " ", "distinct"}], ";", " ", 
+     RowBox[{"J", " ", "<=", " ", "3."}]}]}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"1", ",", "2", ",", "3"}], "}"}], ",", "3"}], "]"}]}]], "Input",E\
+xpressionUUID->"d7237b3e-61bb-4c19-b120-b6c54efebc78"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"0", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"1", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"2", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{"3", "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {"\<\"A\"\>", "1", "1", "3", "3", "5", "5", "7", "7"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"e8401e44-a3b0-4cb0-924e-f975114da400"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Center", "-", "of", "-", 
+     RowBox[{"mass", " ", 
+      RowBox[{"multiplicity", ":", " ", 
+       RowBox[{"T1", "+", " ", 
+        RowBox[{"occurs", " ", "twice", " ", "in", " ", 
+         RowBox[{"J", "^", "P"}]}]}]}]}]}], " ", "=", " ", 
+    RowBox[{"5", "+", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"SubductionMultiplicity", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0", ",", " ", "0", ",", " ", "0"}], "}"}], ",", " ", 
+    "\"\<T1+\>\"", ",", " ", "5", ",", " ", "\"\<+\>\""}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.9978849130290537`*^9, 
+  3.9978849199461193`*^9}},ExpressionUUID->"026c1a32-ce5e-404e-8e2e-\
+f36906d61bb4"],
+
+Cell[BoxData["2"], "Output",
+ CellChangeTimes->{3.997884818733508*^9},
+ CellLabel->"Out[11]=",ExpressionUUID->"0443920e-8f99-4fa8-bdfb-4d2d1f836168"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Moving", "-", 
+     RowBox[{"frame", " ", 
+      RowBox[{"multiplicity", ":", " ", 
+       RowBox[{"E2", " ", "occurs", " ", "twice", " ", "in", " ", 
+        RowBox[{"J", "^", "P"}]}]}]}]}], " ", "=", " ", 
+    RowBox[{"3", "+", "."}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"SubductionMultiplicity", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0", ",", " ", "0", ",", " ", "1"}], "}"}], ",", " ", 
+    "\"\<E2\>\"", ",", " ", "3", ",", " ", "\"\<+\>\""}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.9978849163193607`*^9, 
+  3.997884916677351*^9}},ExpressionUUID->"9c0dec83-76c9-4166-b9f8-\
+984d816ea5fd"],
+
+Cell[BoxData["2"], "Output",
+ CellChangeTimes->{3.997884819960939*^9},
+ CellLabel->"Out[12]=",ExpressionUUID->"50ac940a-7900-4e9e-b172-0ad003694a40"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Double", " ", "cover"}], ",", " ", 
+    RowBox[{
+     RowBox[{"center", "-", "of", "-", 
+      RowBox[{"mass", " ", 
+       RowBox[{"frame", ":", " ", 
+        RowBox[{"O_h", "^", "D"}]}]}]}], ";", " ", 
+     RowBox[{"p", " ", "=", " ", 
+      RowBox[{"(", 
+       RowBox[{"0", ",", "0", ",", "0"}], ")"}]}]}], ",", " ", 
+    RowBox[{"J", " ", "<=", " ", 
+     RowBox[{"9", "/", "2."}]}]}], " ", "*)"}], "\n", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0", ",", " ", "0", ",", " ", "0"}], "}"}], ",", " ", 
+    RowBox[{"9", "/", "2"}]}], "]"}]}]], "Input",ExpressionUUID->"efac934c-\
+8966-4368-82a8-7f4c5a21f125"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["9", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["9", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {
+     TemplateBox[{"\"G\"", "\"1\"", "\"+\""},
+      "Subsuperscript"], "1", "0", "0", "0", "0", "0", "1", "0", "1", "0"},
+    {
+     TemplateBox[{"\"G\"", "\"1\"", "\"-\""},
+      "Subsuperscript"], "0", "1", "0", "0", "0", "0", "0", "1", "0", "1"},
+    {
+     TemplateBox[{"\"G\"", "\"2\"", "\"+\""},
+      "Subsuperscript"], "0", "0", "0", "0", "1", "0", "1", "0", "0", "0"},
+    {
+     TemplateBox[{"\"G\"", "\"2\"", "\"-\""},
+      "Subsuperscript"], "0", "0", "0", "0", "0", "1", "0", "1", "0", "0"},
+    {
+     TemplateBox[{"\"H\"", "\"+\""},
+      "Superscript"], "0", "0", "1", "0", "1", "0", "1", "0", "2", "0"},
+    {
+     TemplateBox[{"\"H\"", "\"-\""},
+      "Superscript"], "0", "0", "0", "1", "0", "1", "0", "1", "0", "2"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"99b50e83-54ac-4070-b2d7-b6cab0f6a88e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Double", " ", "cover"}], ",", " ", 
+    RowBox[{
+     RowBox[{"moving", " ", 
+      RowBox[{"frame", ":", " ", 
+       RowBox[{"C4v", "^", "D"}]}]}], ";", " ", 
+     RowBox[{"(", 
+      RowBox[{"0", ",", "0", ",", "n"}], ")"}], ";", " ", 
+     RowBox[{"J", " ", "<=", " ", 
+      RowBox[{"7", "/", "2."}]}]}]}], " ", "*)"}], "\n", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0", ",", " ", "0", ",", " ", "1"}], "}"}], ",", " ", 
+    RowBox[{"7", "/", "2"}]}], "]"}]}]], "Input",ExpressionUUID->"7f13de20-\
+adea-4b2d-be48-9f2a37f10c1a"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {
+     SubscriptBox["\<\"G\"\>", "\<\"1\"\>"], "1", "1", "1", "1", "1", "1", 
+     "2", "2"},
+    {
+     SubscriptBox["\<\"G\"\>", "\<\"2\"\>"], "0", "0", "1", "1", "2", "2", 
+     "2", "2"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"c42dde5d-8eab-40c4-8536-8ce221914b31"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Double", " ", "cover"}], ",", " ", 
+    RowBox[{
+     RowBox[{"moving", " ", 
+      RowBox[{"frame", ":", " ", 
+       RowBox[{"C2v", "^", "D"}]}]}], ";", " ", 
+     RowBox[{"(", 
+      RowBox[{"0", ",", "n", ",", "n"}], ")"}], ";", " ", 
+     RowBox[{"J", " ", "<=", " ", 
+      RowBox[{"7", "/", "2."}]}]}]}], " ", "*)"}], "\n", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0", ",", " ", "1", ",", " ", "1"}], "}"}], ",", " ", 
+    RowBox[{"7", "/", "2"}]}], "]"}]}]], "Input",ExpressionUUID->"6f54a6a3-\
+ab53-49f4-8479-45b6971d1b4a"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {
+     SubscriptBox["\<\"G\"\>", "\<\"1\"\>"], "1", "1", "2", "2", "3", "3", 
+     "4", "4"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"e5748089-5379-4d43-b499-47d0d7968f63"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Double", " ", "cover"}], ",", " ", 
+    RowBox[{
+     RowBox[{"moving", " ", 
+      RowBox[{"frame", ":", " ", 
+       RowBox[{"C3v", "^", "D"}]}]}], ";", " ", 
+     RowBox[{"(", 
+      RowBox[{"n", ",", "n", ",", "n"}], ")"}], ";", " ", 
+     RowBox[{"J", " ", "<=", " ", 
+      RowBox[{"7", "/", "2."}]}]}]}], " ", "*)"}], "\n", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"1", ",", " ", "1", ",", " ", "1"}], "}"}], ",", " ", 
+    RowBox[{"7", "/", "2"}]}], "]"}]}]], "Input",ExpressionUUID->"9947e74f-\
+193a-4f7d-8394-f0d49c405f5d"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {
+     SubscriptBox["\<\"G\"\>", "\<\"1\"\>"], "1", "1", "1", "1", "2", "2", 
+     "3", "3"},
+    {
+     SubscriptBox["\<\"K\"\>", "\<\"1\"\>"], "0", "0", "1", "1", "1", "1", 
+     "1", "1"},
+    {
+     SubscriptBox["\<\"K\"\>", "\<\"2\"\>"], "0", "0", "1", "1", "1", "1", 
+     "1", "1"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"44329bce-d6a4-45eb-8a32-d4af670c3129"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Double", " ", "cover"}], ",", " ", 
+    RowBox[{
+     RowBox[{"moving", " ", 
+      RowBox[{"frame", ":", " ", 
+       RowBox[{"C2nm0", "^", "D"}]}]}], ";", " ", 
+     RowBox[{"(", 
+      RowBox[{"n", ",", "m", ",", "0"}], ")"}]}], ",", " ", 
+    RowBox[{
+     RowBox[{"n", " ", "!=", " ", "m"}], ";", " ", 
+     RowBox[{"J", " ", "<=", " ", 
+      RowBox[{"7", "/", "2."}]}]}]}], " ", "*)"}], "\n", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"1", ",", " ", "2", ",", " ", "0"}], "}"}], ",", " ", 
+    RowBox[{"7", "/", "2"}]}], "]"}]}]], "Input",ExpressionUUID->"fc40bedb-\
+c88e-460b-b14f-ad42245e18f4"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {
+     SubscriptBox["\<\"K\"\>", "\<\"1\"\>"], "1", "1", "2", "2", "3", "3", 
+     "4", "4"},
+    {
+     SubscriptBox["\<\"K\"\>", "\<\"2\"\>"], "1", "1", "2", "2", "3", "3", 
+     "4", "4"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"ff4bd7c9-515c-4d21-a387-152cb5524055"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Double", " ", "cover"}], ",", " ", 
+    RowBox[{
+     RowBox[{"moving", " ", 
+      RowBox[{"frame", ":", " ", 
+       RowBox[{"C2nnm", "^", "D"}]}]}], ";", " ", 
+     RowBox[{"(", 
+      RowBox[{"n", ",", "n", ",", "m"}], ")"}]}], ",", " ", 
+    RowBox[{
+     RowBox[{"n", " ", "!=", " ", "m"}], ";", " ", 
+     RowBox[{"J", " ", "<=", " ", 
+      RowBox[{"7", "/", "2."}]}]}]}], " ", "*)"}], "\n", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"1", ",", " ", "1", ",", " ", "2"}], "}"}], ",", " ", 
+    RowBox[{"7", "/", "2"}]}], "]"}]}]], "Input",ExpressionUUID->"9b6bcbaa-\
+f0d6-4dd6-aca1-f709c4908fca"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {
+     SubscriptBox["\<\"K\"\>", "\<\"1\"\>"], "1", "1", "2", "2", "3", "3", 
+     "4", "4"},
+    {
+     SubscriptBox["\<\"K\"\>", "\<\"2\"\>"], "1", "1", "2", "2", "3", "3", 
+     "4", "4"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"82c14f8e-5848-4fe8-b37f-18d81da89224"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Double", " ", "cover"}], ",", " ", 
+    RowBox[{
+     RowBox[{"moving", " ", 
+      RowBox[{"frame", ":", " ", 
+       RowBox[{"C1", "^", "D"}]}]}], ";", " ", 
+     RowBox[{"(", 
+      RowBox[{"n", ",", "m", ",", "k"}], ")"}]}], ",", " ", 
+    RowBox[{
+     RowBox[{"all", " ", "components", " ", "distinct"}], ";", " ", 
+     RowBox[{"J", " ", "<=", " ", 
+      RowBox[{"7", "/", "2."}]}]}]}], " ", "*)"}], "\n", 
+  RowBox[{"showSubduction", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"1", ",", " ", "2", ",", " ", "3"}], "}"}], ",", " ", 
+    RowBox[{"7", "/", "2"}]}], "]"}]}]], "Input",ExpressionUUID->"9695259d-\
+645f-48c5-b715-ce5028c66981"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox[
+      TemplateBox[{"\"Irrep / \"", 
+        TemplateBox[{"\"J\"", "\"P\""}, "Superscript", SyntaxForm -> 
+         SuperscriptBox]},
+       "RowDefault"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["1", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["3", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["5", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"+\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold], 
+     StyleBox[
+      TemplateBox[{
+        FractionBox["7", "2"], "\"-\""},
+       "Superscript"],
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {"\<\"K\"\>", "2", "2", "4", "4", "6", "6", "8", "8"}
+   },
+   AutoDelete->False,
+   BaseStyle->{FontFamily -> "Times", FontSize -> 14},
+   GridBoxAlignment->{"Columns" -> {{Center}}},
+   GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {
+       GrayLevel[0.93], {
+        GrayLevel[1], 
+        GrayLevel[0.98]}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{1.2}}, "Rows" -> {{0.7}}}],
+  "Grid"]], "Output",ExpressionUUID->"55c1c861-d7f7-4358-8b6e-107139f7dc5c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Double", "-", 
+     RowBox[{"cover", " ", "center"}], "-", "of", "-", 
+     RowBox[{"mass", " ", 
+      RowBox[{"multiplicity", ":", " ", 
+       RowBox[{"H", "+", " ", 
+        RowBox[{"occurs", " ", "twice", " ", "in", " ", 
+         RowBox[{"J", "^", "P"}]}]}]}]}]}], " ", "=", " ", 
+    RowBox[{
+     RowBox[{"9", "/", "2"}], "+", "."}]}], " ", "*)"}], "\n", 
+  RowBox[{"SubductionMultiplicity", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0", ",", " ", "0", ",", " ", "0"}], "}"}], ",", " ", 
+    "\"\<H+\>\"", ",", " ", 
+    RowBox[{"9", "/", "2"}], ",", " ", "\"\<+\>\""}], "]"}]}]], "Input",Expres\
+sionUUID->"caac9b8a-fd30-4ca0-a8cd-37151fcd09fc"],
+
+Cell[BoxData["2"], "Output",ExpressionUUID->"a17e6984-86c0-4df2-a48e-77a725d7e889"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Double", "-", 
+     RowBox[{"cover", " ", "moving"}], "-", 
+     RowBox[{"frame", " ", 
+      RowBox[{"multiplicity", ":", " ", 
+       RowBox[{"G2", " ", "occurs", " ", "twice", " ", "in", " ", 
+        RowBox[{"J", "^", "P"}]}]}]}]}], " ", "=", " ", 
+    RowBox[{
+     RowBox[{"5", "/", "2"}], "-", "."}]}], " ", "*)"}], "\n", 
+  RowBox[{"SubductionMultiplicity", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0", ",", " ", "0", ",", " ", "1"}], "}"}], ",", " ", 
+    "\"\<G2\>\"", ",", " ", 
+    RowBox[{"5", "/", "2"}], ",", " ", "\"\<-\>\""}], "]"}]}]], "Input",Expres\
+sionUUID->"2541f236-6331-4709-a0bd-8b75f9b2c8fa"],
+
+Cell[BoxData["2"], "Output",ExpressionUUID->"29efbe81-44f1-42a9-aa27-bb2dcffe6bc2"]
+}, Open  ]]
+},
+WindowSize->{1508, 868},
+WindowMargins->{{92, Automatic}, {Automatic, 50}},
+FrontEndVersion->"13.2 for Mac OS X ARM (64-bit) (2022\:5e7411\:670818\:65e5)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"ac44d936-4143-4797-8be3-6a5d934123bd"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 410, 12, 54, "Input",ExpressionUUID->"0aed26e8-c98d-4fff-b524-b1f6decd5acd"],
+Cell[CellGroupData[{
+Cell[1015, 38, 298, 8, 29, "Print",ExpressionUUID->"2201c142-d5d7-4c99-afca-2ce24adc4a8b"],
+Cell[1316, 48, 202, 4, 29, "Print",ExpressionUUID->"c8f98143-3046-41b6-be0b-aa0fcab48abc"],
+Cell[1521, 54, 212, 4, 29, "Print",ExpressionUUID->"b883cd90-98b9-463a-b2da-87f36d1914b1"]
+}, Open  ]]
+}, Open  ]],
+Cell[1760, 62, 6128, 147, 466, "Input",ExpressionUUID->"0c0c24bb-5596-4055-ac82-752f0edf826f"],
+Cell[CellGroupData[{
+Cell[7913, 213, 598, 16, 64, "Input",ExpressionUUID->"50fa18fc-1ea0-43f2-a9bc-80ddbd724ff7"],
+Cell[8514, 231, 3374, 103, 356, "Output",ExpressionUUID->"2301a99a-dd41-4117-882b-95db6b8ac430"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11925, 339, 557, 15, 64, "Input",ExpressionUUID->"eb31a09f-49f5-41eb-b413-938c1d8acca6"],
+Cell[12485, 356, 2359, 78, 198, "Output",ExpressionUUID->"beab75e6-31c0-496a-973c-d8213aa79a35"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14881, 439, 494, 13, 64, "Input",ExpressionUUID->"bf72c16b-c340-4df9-ab8a-ad2a8a75e995"],
+Cell[15378, 454, 2195, 73, 170, "Output",ExpressionUUID->"675124a1-5ede-47a4-9c55-a01e464fbcc2"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[17610, 532, 494, 13, 70, "Input",ExpressionUUID->"fa2b3ace-74fd-47fb-81bb-e039f08efb8a"],
+Cell[18107, 547, 2097, 70, 70, "Output",ExpressionUUID->"5e8b5736-6d8c-4977-b82e-5309b3139088"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[20241, 622, 586, 17, 70, "Input",ExpressionUUID->"3995b49b-861d-4409-8e07-eb05a6b348f0"],
+Cell[20830, 641, 1921, 63, 70, "Output",ExpressionUUID->"20406b7e-4ed8-4748-b010-cacc7cadfaf9"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[22788, 709, 586, 17, 70, "Input",ExpressionUUID->"68ed2a07-da56-4342-aad9-7278412e2268"],
+Cell[23377, 728, 1921, 63, 70, "Output",ExpressionUUID->"26c6b2ff-5cb3-4b3f-8ebb-1868d61c92b9"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[25335, 796, 600, 17, 70, "Input",ExpressionUUID->"d7237b3e-61bb-4c19-b120-b6c54efebc78"],
+Cell[25938, 815, 1862, 62, 70, "Output",ExpressionUUID->"e8401e44-a3b0-4cb0-924e-f975114da400"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[27837, 882, 729, 18, 70, "Input",ExpressionUUID->"026c1a32-ce5e-404e-8e2e-f36906d61bb4"],
+Cell[28569, 902, 149, 2, 70, "Output",ExpressionUUID->"0443920e-8f99-4fa8-bdfb-4d2d1f836168"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[28755, 909, 691, 17, 70, "Input",ExpressionUUID->"9c0dec83-76c9-4166-b9f8-984d816ea5fd"],
+Cell[29449, 928, 149, 2, 70, "Output",ExpressionUUID->"50ac940a-7900-4e9e-b172-0ad003694a40"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[29635, 935, 720, 20, 70, "Input",ExpressionUUID->"efac934c-8966-4368-82a8-7f4c5a21f125"],
+Cell[30358, 957, 3067, 99, 70, "Output",ExpressionUUID->"99b50e83-54ac-4070-b2d7-b6cab0f6a88e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[33462, 1061, 641, 18, 70, "Input",ExpressionUUID->"7f13de20-adea-4b2d-be48-9f2a37f10c1a"],
+Cell[34106, 1081, 2215, 75, 70, "Output",ExpressionUUID->"c42dde5d-8eab-40c4-8536-8ce221914b31"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[36358, 1161, 641, 18, 70, "Input",ExpressionUUID->"6f54a6a3-ab53-49f4-8479-45b6971d1b4a"],
+Cell[37002, 1181, 2117, 72, 70, "Output",ExpressionUUID->"e5748089-5379-4d43-b499-47d0d7968f63"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[39156, 1258, 641, 18, 70, "Input",ExpressionUUID->"9947e74f-193a-4f7d-8394-f0d49c405f5d"],
+Cell[39800, 1278, 2313, 78, 70, "Output",ExpressionUUID->"44329bce-d6a4-45eb-8a32-d4af670c3129"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[42150, 1361, 710, 20, 70, "Input",ExpressionUUID->"fc40bedb-c88e-460b-b14f-ad42245e18f4"],
+Cell[42863, 1383, 2215, 75, 70, "Output",ExpressionUUID->"ff4bd7c9-515c-4d21-a387-152cb5524055"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[45115, 1463, 710, 20, 70, "Input",ExpressionUUID->"9b6bcbaa-f0d6-4dd6-aca1-f709c4908fca"],
+Cell[45828, 1485, 2215, 75, 70, "Output",ExpressionUUID->"82c14f8e-5848-4fe8-b37f-18d81da89224"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[48080, 1565, 724, 20, 70, "Input",ExpressionUUID->"9695259d-645f-48c5-b715-ce5028c66981"],
+Cell[48807, 1587, 2078, 70, 70, "Output",ExpressionUUID->"55c1c861-d7f7-4358-8b6e-107139f7dc5c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[50922, 1662, 733, 19, 70, "Input",ExpressionUUID->"caac9b8a-fd30-4ca0-a8cd-37151fcd09fc"],
+Cell[51658, 1683, 83, 0, 70, "Output",ExpressionUUID->"a17e6984-86c0-4df2-a48e-77a725d7e889"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[51778, 1688, 699, 18, 70, "Input",ExpressionUUID->"2541f236-6331-4709-a0bd-8b75f9b2c8fa"],
+Cell[52480, 1708, 83, 0, 70, "Output",ExpressionUUID->"29efbe81-44f1-42a9-aa27-bb2dcffe6bc2"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
